@@ -1,0 +1,11 @@
+{
+  "name": "결 카메라",
+  "short_name": "결",
+  "description": "피부결은 살리고 티는 안 나게 — 자연스러운 뷰티 카메라",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0c0b",
+  "theme_color": "#0d0c0b",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}
