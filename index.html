@@ -235,11 +235,12 @@ const CONTROLS = [
   { key:'smooth', tab:'skin', label:'피부결',   hint:'잡티·요철만 정리하고 모공 질감은 남겨요' },
   { key:'bright', tab:'skin', label:'피부 밝기' },
   { key:'dark',   tab:'skin', label:'다크서클' },
+  { key:'red',    tab:'skin', label:'붉은기' },
   { key:'slim',   tab:'face', label:'갸름하게' },
   { key:'vline',  tab:'face', label:'턱선' },
   { key:'nose',   tab:'face', label:'콧볼' },
   { key:'eyes',   tab:'face', label:'눈 크기' },
-  { key:'warm',   tab:'tone', label:'따뜻함' },
+  { key:'warm',   tab:'tone', label:'색온도', min:-50, max:50, hint:'왼쪽은 차갑게(노란 실내조명 잡기), 오른쪽은 따뜻하게' },
   { key:'glow',   tab:'tone', label:'화사함' },
   { key:'sharp',  tab:'tone', label:'선명도' },
   { key:'brow',     tab:'makeup', label:'눈썹',     colorKey:'browColor' },
@@ -255,9 +256,25 @@ const COLORS = {
   lipColor:    [['MLBB','#b8616a'],['코랄','#e0655a'],['로즈핑크','#d9637f'],['말린장미','#a65660'],['레드','#b8262f']],
   blushColor:  [['피치','#f3a088'],['핑크','#f28da3'],['코랄','#f08a6c'],['라벤더','#d79ac0']],
 };
-const MAKEUP_OFF = {brow:0, shadow:0, lip:0, blush:0, contour:0, highlight:0, browColor:'#6b4a36', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'};
+const MAKEUP_OFF = {red:0, brow:0, shadow:0, lip:0, blush:0, contour:0, highlight:0, browColor:'#6b4a36', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'};
 const PRESETS = {
   none:    { name:'원본',      v:{...MAKEUP_OFF, smooth:0, bright:0, dark:0, slim:0, vline:0, nose:0, eyes:0, warm:0, glow:0, sharp:0} },
+  // ---- 시원 맞춤 5종: won.simple 피드 기준(밝은 중성~쿨톤 피부, 갸름한 얼굴형, 스트레이트 눈썹, MLBB 립, 실내 노란조명 多) ----
+  sw_daily: { name:'시원 · 데일리', v:{smooth:50,bright:22,dark:35,red:30,slim:12,vline:10,nose:6,eyes:8,warm:-8,glow:18,sharp:15,
+             brow:20, shadow:6, lip:24, blush:12, contour:8, highlight:14,
+             browColor:'#5a4c44', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'} },
+  sw_beauty:{ name:'시원 · 뷰티 클로즈업', v:{smooth:58,bright:28,dark:45,red:40,slim:10,vline:8,nose:8,eyes:10,warm:-5,glow:22,sharp:20,
+             brow:22, shadow:10, lip:26, blush:14, contour:10, highlight:22,
+             browColor:'#5a4c44', shadowColor:'#b9786e', lipColor:'#b8616a', blushColor:'#f3a088'} },
+  sw_ootd:  { name:'시원 · 야외 OOTD', v:{smooth:40,bright:30,dark:30,red:20,slim:18,vline:14,nose:8,eyes:12,warm:0,glow:12,sharp:25,
+             brow:25, shadow:8, lip:30, blush:18, contour:14, highlight:10,
+             browColor:'#3e2c22', shadowColor:'#e8a58a', lipColor:'#d9637f', blushColor:'#f28da3'} },
+  sw_hall:  { name:'시원 · 복도조명', v:{smooth:55,bright:32,dark:40,red:35,slim:12,vline:10,nose:6,eyes:10,warm:-25,glow:20,sharp:12,
+             brow:20, shadow:8, lip:28, blush:14, contour:8, highlight:16,
+             browColor:'#5a4c44', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'} },
+  sw_bare:  { name:'시원 · 쌩얼 브이로그', v:{smooth:60,bright:25,dark:50,red:50,slim:10,vline:8,nose:5,eyes:8,warm:-5,glow:15,sharp:10,
+             brow:15, shadow:0, lip:18, blush:10, contour:6, highlight:12,
+             browColor:'#5a4c44', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'} },
   // 틱톡 'Natural'류 효과의 공통 특징: 매끈+밝은 핑크빛 피부, 살짝 갸름·작은 턱, 눈 약간 크게, 옅은 립·블러셔
   annie:   { name:'애니 내추럴 느낌', v:{smooth:62,bright:36,dark:45,slim:30,vline:26,nose:14,eyes:16,warm:0, glow:26,sharp:10,
              brow:22, shadow:14, lip:34, blush:26, contour:12, highlight:18,
@@ -278,8 +295,8 @@ const store = {
 };
 let myPreset = store.get('my', null);
 if(myPreset) myPreset = { ...MAKEUP_OFF, ...myPreset };
-let values = { ...MAKEUP_OFF, ...(store.get('values', null) || myPreset || PRESETS.natural.v) };
-let currentPreset = store.get('preset', myPreset ? 'my' : 'natural');
+let values = { ...MAKEUP_OFF, ...(store.get('values', null) || myPreset || PRESETS.sw_daily.v) };
+let currentPreset = store.get('preset', myPreset ? 'my' : 'sw_daily');
 let mirrorSave = store.get('mirror', true);
 let recordAudio = store.get('audio', true);
 let hq = store.get('hq', false);
@@ -318,7 +335,7 @@ in vec2 vUv; out vec4 o;
 uniform sampler2D uSrc, uBase, uMask, uMask2, uMk1, uMk2;
 uniform vec2 uPx, uMaskPx, uMkPx;
 uniform float uSmooth, uEps, uBright, uDark, uWarm, uGlow, uSharp, uFace;
-uniform float uBrow, uShadow, uLip, uBlush, uContour, uHighlight;
+uniform float uBrow, uShadow, uLip, uBlush, uContour, uHighlight, uRed;
 uniform vec3 uBrowCol, uShadowCol, uLipCol, uBlushCol;
 float luma(vec3 c){ return dot(c, vec3(.299,.587,.114)); }
 float skinColor(vec3 c){
@@ -370,6 +387,8 @@ void main(){
   lifted = mix(vec3(luma(lifted)), lifted, .92);
   res = mix(res, lifted, ue*uDark);
 
+  // 붉은기: 주변 평균보다 유난히 붉은 곳(콧볼·볼·턱 주변)만 가라앉힘
+  { vec3 d = res - B.rgb; float rd = max(d.r - .5*(d.g+d.b), 0.); res.r -= rd*uRed*skin*.8; res.g += rd*uRed*skin*.15; }
   // 피부 밝기 (스크린 블렌드)
   res = mix(res, 1.-(1.-res)*(1.-.16), skinB*uBright);
 
@@ -707,7 +726,7 @@ function render(source, W, H, lm, presence, v, mirror){
   bindTex(0, srcTex); bindTex(1, T.b2.tex); bindTex(2, maskTex); bindTex(3, mask2Tex); bindTex(4, mk1Tex); bindTex(5, mk2Tex);
   gl.uniform1i(C.u.uSrc,0); gl.uniform1i(C.u.uBase,1); gl.uniform1i(C.u.uMask,2); gl.uniform1i(C.u.uMask2,3);
   gl.uniform1i(C.u.uMk1,4); gl.uniform1i(C.u.uMk2,5); gl.uniform2f(C.u.uMkPx, mkPx[0], mkPx[1]);
-  for(const k of ['brow','shadow','lip','blush','contour','highlight']) gl.uniform1f(C.u['u'+k[0].toUpperCase()+k.slice(1)], vv[k]);
+  for(const k of ['brow','shadow','lip','blush','contour','highlight','red']) gl.uniform1f(C.u['u'+k[0].toUpperCase()+k.slice(1)], vv[k]);
   for(const k of ['browColor','shadowColor','lipColor','blushColor']) gl.uniform3fv(C.u['u'+k[0].toUpperCase()+k.slice(1).replace('Color','Col')], hexRGB(v[k] || MAKEUP_OFF[k]));
   gl.uniform2f(C.u.uPx, 1/W, 1/H); gl.uniform2f(C.u.uMaskPx, maskPx[0], maskPx[1]);
   const epsBase = useFloat ? 0 : .0006;
@@ -1121,11 +1140,12 @@ function renderSliders(){
   box.classList.toggle('hidden', curTab === 'set');
   for(const c of CONTROLS.filter(c=>c.tab === curTab)){
     const row = document.createElement('div'); row.className = 'row';
-    row.innerHTML = `<label for="s_${c.key}">${c.label}</label><input type="range" id="s_${c.key}" min="0" max="100" step="1"><output></output>`;
+    const mn = c.min ?? 0, mxv = c.max ?? 100; const pct = (v)=> ((v-mn)/(mxv-mn)*100)+'%';
+    row.innerHTML = `<label for="s_${c.key}">${c.label}</label><input type="range" id="s_${c.key}" min="${mn}" max="${mxv}" step="1"><output></output>`;
     const inp = row.querySelector('input'), out = row.querySelector('output');
-    const sync = ()=>{ inp.value = values[c.key]; out.textContent = values[c.key]; inp.style.setProperty('--p', values[c.key]+'%'); };
+    const sync = ()=>{ inp.value = values[c.key] ?? 0; out.textContent = values[c.key] ?? 0; inp.style.setProperty('--p', pct(values[c.key] ?? 0)); };
     sync(); inp._sync = sync;
-    inp.oninput = ()=>{ values[c.key] = +inp.value; out.textContent = inp.value; inp.style.setProperty('--p', inp.value+'%');
+    inp.oninput = ()=>{ values[c.key] = +inp.value; out.textContent = inp.value; inp.style.setProperty('--p', pct(+inp.value));
       if(currentPreset !== 'custom'){ currentPreset = 'custom'; renderPresets(); }
       store.set('values', values); store.set('preset', 'custom'); redraw(); };
     box.appendChild(row);
@@ -1155,7 +1175,7 @@ function closeSheet(){ $('#sheet').classList.remove('open'); $('#adjustBtn').cla
 $('#tabs').onclick = (e)=>{ const b = e.target.closest('button'); if(!b) return; curTab = b.dataset.tab; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on', x===b)); renderSliders(); if($('#sheet').classList.contains('open')) sheetH(); };
 $('#adjustBtn').onclick = ()=> $('#sheet').classList.contains('open') ? closeSheet() : openSheet();
 $('#closeSheet').onclick = closeSheet;
-$('#resetBtn').onclick = ()=>{ currentPreset = 'natural'; values = { ...MAKEUP_OFF, ...PRESETS.natural.v }; store.set('values', values); store.set('preset', 'natural'); renderPresets(); syncSliders(); redraw(); };
+$('#resetBtn').onclick = ()=>{ currentPreset = 'sw_daily'; values = { ...MAKEUP_OFF, ...PRESETS.sw_daily.v }; store.set('values', values); store.set('preset', 'sw_daily'); renderPresets(); syncSliders(); redraw(); };
 $('#saveMyBtn').onclick = ()=>{ myPreset = { ...values }; store.set('my', myPreset); currentPreset = 'my'; store.set('preset','my'); renderPresets(); toast('"내 설정"으로 저장했어요. 다음에도 이 설정으로 시작해요'); };
 const mirrorSw = $('#mirrorSw'), audioSw = $('#audioSw');
 mirrorSw.classList.toggle('on', mirrorSave); audioSw.classList.toggle('on', recordAudio);
