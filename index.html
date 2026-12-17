@@ -259,20 +259,20 @@ const COLORS = {
 const MAKEUP_OFF = {red:0, brow:0, shadow:0, lip:0, blush:0, contour:0, highlight:0, browColor:'#6b4a36', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'};
 const PRESETS = {
   none:    { name:'원본',      v:{...MAKEUP_OFF, smooth:0, bright:0, dark:0, slim:0, vline:0, nose:0, eyes:0, warm:0, glow:0, sharp:0} },
-  // ---- 시원 맞춤 5종: won.simple 피드 기준(밝은 중성~쿨톤 피부, 갸름한 얼굴형, 스트레이트 눈썹, MLBB 립, 실내 노란조명 多) ----
-  sw_daily: { name:'시원 · 데일리', v:{smooth:50,bright:22,dark:35,red:30,slim:12,vline:10,nose:6,eyes:8,warm:-8,glow:18,sharp:15,
+  // ---- 맞춤 5종: 밝은 중성~쿨톤 피부, 갸름한 얼굴형, 스트레이트 눈썹, MLBB 립, 실내 노란조명 많은 피드 기준 ----
+  sw_daily: { name:'내 맞춤 · 데일리', v:{smooth:50,bright:22,dark:35,red:30,slim:12,vline:10,nose:6,eyes:8,warm:-8,glow:18,sharp:15,
              brow:20, shadow:6, lip:24, blush:12, contour:8, highlight:14,
              browColor:'#5a4c44', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'} },
-  sw_beauty:{ name:'시원 · 뷰티 클로즈업', v:{smooth:58,bright:28,dark:45,red:40,slim:10,vline:8,nose:8,eyes:10,warm:-5,glow:22,sharp:20,
+  sw_beauty:{ name:'내 맞춤 · 뷰티 클로즈업', v:{smooth:58,bright:28,dark:45,red:40,slim:10,vline:8,nose:8,eyes:10,warm:-5,glow:22,sharp:20,
              brow:22, shadow:10, lip:26, blush:14, contour:10, highlight:22,
              browColor:'#5a4c44', shadowColor:'#b9786e', lipColor:'#b8616a', blushColor:'#f3a088'} },
-  sw_ootd:  { name:'시원 · 야외 OOTD', v:{smooth:40,bright:30,dark:30,red:20,slim:18,vline:14,nose:8,eyes:12,warm:0,glow:12,sharp:25,
+  sw_ootd:  { name:'내 맞춤 · 야외 OOTD', v:{smooth:40,bright:30,dark:30,red:20,slim:18,vline:14,nose:8,eyes:12,warm:0,glow:12,sharp:25,
              brow:25, shadow:8, lip:30, blush:18, contour:14, highlight:10,
              browColor:'#3e2c22', shadowColor:'#e8a58a', lipColor:'#d9637f', blushColor:'#f28da3'} },
-  sw_hall:  { name:'시원 · 복도조명', v:{smooth:55,bright:32,dark:40,red:35,slim:12,vline:10,nose:6,eyes:10,warm:-25,glow:20,sharp:12,
+  sw_hall:  { name:'내 맞춤 · 복도조명', v:{smooth:55,bright:32,dark:40,red:35,slim:12,vline:10,nose:6,eyes:10,warm:-25,glow:20,sharp:12,
              brow:20, shadow:8, lip:28, blush:14, contour:8, highlight:16,
              browColor:'#5a4c44', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'} },
-  sw_bare:  { name:'시원 · 쌩얼 브이로그', v:{smooth:60,bright:25,dark:50,red:50,slim:10,vline:8,nose:5,eyes:8,warm:-5,glow:15,sharp:10,
+  sw_bare:  { name:'내 맞춤 · 쌩얼 브이로그', v:{smooth:60,bright:25,dark:50,red:50,slim:10,vline:8,nose:5,eyes:8,warm:-5,glow:15,sharp:10,
              brow:15, shadow:0, lip:18, blush:10, contour:6, highlight:12,
              browColor:'#5a4c44', shadowColor:'#e8a58a', lipColor:'#b8616a', blushColor:'#f3a088'} },
   // 틱톡 'Natural'류 효과의 공통 특징: 매끈+밝은 핑크빛 피부, 살짝 갸름·작은 턱, 눈 약간 크게, 옅은 립·블러셔
